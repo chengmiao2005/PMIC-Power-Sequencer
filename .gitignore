@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+build/
+*.vvp
+*.vcd
+*.fst
+.DS_Store

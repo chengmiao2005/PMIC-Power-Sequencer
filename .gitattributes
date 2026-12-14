@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.svg text eol=lf
+docs/*.html linguist-documentation
+docs/*.svg linguist-documentation
+docs/*.csv linguist-documentation

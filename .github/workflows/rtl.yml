@@ -1,0 +1,30 @@
+name: RTL regression
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  simulation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+      - name: Check RTL, handoff timing, fault injection and published evidence
+        run: |
+          python3 run.py --check
+          test -s build/handoff.csv
+      - name: Exercise waveform export
+        run: |
+          python3 run.py --margin
+          test -s build/limit_8.vcd
+          test -s build/limit_9.vcd
+      - name: Compare the offline demo against every published sweep row
+        run: node --test tests/demo.test.cjs

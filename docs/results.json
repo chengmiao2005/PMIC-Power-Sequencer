@@ -1,0 +1,152 @@
+{
+  "regression": [
+    {
+      "parameters": [
+        3,
+        2,
+        8
+      ],
+      "directed": 24,
+      "random": 64,
+      "seed": 20261214,
+      "edges": 4443,
+      "final_fault_counts": {
+        "0": 56,
+        "1": 6,
+        "2": 3,
+        "3": 19,
+        "4": 4
+      }
+    },
+    {
+      "parameters": [
+        1,
+        1,
+        1
+      ],
+      "directed": 24,
+      "random": 64,
+      "seed": 20261215,
+      "edges": 4271,
+      "final_fault_counts": {
+        "0": 26,
+        "1": 19,
+        "2": 16,
+        "3": 21,
+        "4": 6
+      }
+    },
+    {
+      "parameters": [
+        2,
+        3,
+        5
+      ],
+      "directed": 24,
+      "random": 64,
+      "seed": 20261216,
+      "edges": 4386,
+      "final_fault_counts": {
+        "0": 58,
+        "1": 5,
+        "2": 8,
+        "3": 12,
+        "4": 5
+      }
+    },
+    {
+      "parameters": [
+        4,
+        4,
+        4
+      ],
+      "directed": 24,
+      "random": 64,
+      "seed": 20261217,
+      "edges": 4493,
+      "final_fault_counts": {
+        "0": 50,
+        "1": 23,
+        "2": 6,
+        "3": 7,
+        "4": 2
+      }
+    }
+  ],
+  "sweep_cases": 256,
+  "sweep_edges": 5504,
+  "passing_cases": 608,
+  "unique_parameter_stimulus_pairs": 598,
+  "checked_edges": 23097,
+  "detected_mutations": [
+    {
+      "mutation": "timeout_beats_good",
+      "case": "deadline_pass",
+      "edge": 13,
+      "inputs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "expected": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "observed": [
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "mutation": "drop_a_history",
+      "case": "carry_a_low",
+      "edge": 9,
+      "inputs": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        3
+      ],
+      "observed": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "mutation": "b_wins_tie",
+      "case": "simultaneous_loss",
+      "edge": 10,
+      "inputs": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        3
+      ],
+      "observed": [
+        0,
+        0,
+        0,
+        4
+      ]
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上电时序实验 · PMIC Power Sequencer</title>
+<style>
+*{box-sizing:border-box}
+:root{--text:#122f45;--muted:#486174;--line:#d9e3ea;--teal:#00796f;--hot:#b23921;--paper:white}
+body{margin:0;background:#f4f7fa;color:var(--text);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1152px;padding:15px 26px;margin:auto}
+h1{font-size:clamp(24px,3.2vw,34px);line-height:1.3;margin:10px 0 8px;letter-spacing:-.03em}
+h2{font-size:18px;margin:0 0 8px}
+p{margin:4px 0;color:var(--muted)}
+small,.sub{font-size:13px;color:var(--muted)}
+.mast{background:#122c43;color:white;font-size:14px}
+.mast div{width:min(1100px,94%);margin:auto;display:flex;align-items:center;justify-content:space-between;min-height:54px}
+.mast b:before{content:"";display:inline-block;width:20px;height:12px;vertical-align:-1px;margin-right:12px;background:linear-gradient(to right,#69e4d5 33%,transparent 33% 43%,#cffdfa 43% 66%,transparent 66% 76%,white 76%);clip-path:polygon(0 70%,38% 70%,38% 35%,70% 35%,70% 0,100% 0,100% 100%,0 100%)}
+@media(max-width:620px){.mast span{display:none}}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:21px 0 14px}
+button{font:inherit;font-size:14px;cursor:pointer;border:1px solid #b9cbd7;background:#fff;color:var(--text);border-radius:8px;padding:8px 15px}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--text);border-color:var(--text);color:white}
+:focus-visible{outline:3px solid #2776c4;outline-offset:3px}
+.grid{display:grid;grid-template-columns:265px minmax(0,1fr);gap:16px}
+section,aside{border-radius:14px;padding:22px;background:var(--paper);border:1px solid var(--line)}
+.field{display:block;margin:15px 0 2px;font-size:14px}
+output{float:right;font-weight:650;color:var(--teal);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--teal);margin:6px 0;height:19px}
+input[type=checkbox]{accent-color:var(--teal);margin:0 7px 0 0}
+.check{display:flex;align-items:center;margin:8px 0;font-size:14px}
+.result{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.result strong{font-size:23px;line-height:1.4;color:var(--teal)}
+.result .red{color:var(--hot)}
+.chart{min-width:0}
+.scroll{overflow-x:auto;margin:10px 0;border-block:1px solid #e3ebf0}
+svg{display:block;min-width:0;width:100%;font:13px Consolas,monospace}
+.note{font-size:14px;background:#f1f6f9;color:#26485e;padding:11px 14px;border-radius:7px}
+.bottom{margin-top:16px;display:grid;grid-template-columns:1fr 1.2fr;gap:34px;align-items:center}
+.math{font:600 clamp(16px,2vw,20px)/1.6 Consolas,monospace;color:var(--teal);margin:10px 0}
+.matrix{display:grid;grid-template-columns:24px repeat(8,minmax(0,1fr));gap:4px;text-align:center;align-items:center;font-size:12px;font-variant-numeric:tabular-nums}
+.cell{border:none;border-radius:4px;min-height:25px;padding:2px;font-size:13px;background:#e4ebf0;color:#5d7384}
+.cell.yes{background:#c9ede4;color:#065e54;font-weight:700}
+.cell[aria-current=true]{box-shadow:inset 0 0 0 2px #112f46}
+.cell:hover{box-shadow:inset 0 0 0 2px #008574}
+footer{font-size:13px;color:var(--muted);margin-top:16px}
+@media(max-width:850px){main{padding:10px 14px}.grid,.bottom{grid-template-columns:1fr;gap:14px}aside,section{padding:15px}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.field{margin-top:6px}.result{gap:2px 10px}.result strong{font-size:20px}nav button{padding:7px 10px;font-size:13px}nav{margin:15px 0}.matrix .cell{min-height:30px}}
+@media(max-width:430px){.field{font-size:12px}.chart .sub{font-size:12px}body{font-size:14px}}
+</style>
+<div class="mast"><div><b>PMIC Power Sequencer</b><span>数字时序模型　·　双路电源　·　上升沿采样</span></div></div>
+<main>
+<header>
+<h1>上电窗口还剩几拍？</h1>
+<p>A 路已经稳定。调整 B 路 Power Good 的到达时刻，观察确认门限与启动时限如何共同决定输出。</p></header>
+<nav aria-label="典型案例">
+<button data-case="6,3,8,0">末拍达标</button><button data-case="7,3,8,0">晚一拍</button>
+<button data-case="7,3,9,0">时限延至 9 拍</button><button data-case="3,3,8,2">滤除两拍毛刺</button>
+<button data-case="2,3,8,4">就绪后掉电</button></nav>
+<div class="grid">
+<aside><h2>B 路参数</h2>
+<div class="controls">
+<div><label class="field" for="rise">首次高电平 <output id="rval"></output></label><input id="rise" type="range" min="1" max="10" value="6"></div>
+<div><label class="field" for="good">连续确认门限 <output id="gval"></output></label><input id="good" type="range" min="1" max="4" value="3"></div>
+<div><label class="field" for="limit">启动时限 <output id="tval"></output></label><input id="limit" type="range" min="4" max="10" value="8"></div>
+<div><label class="field" for="width">高电平宽度 <output id="wval"></output></label><input id="width" type="range" min="1" max="8" value="4"></div>
+</div>
+<label class="check"><input id="stay" type="checkbox" checked>拉高后持续有效</label>
+<p class="sub">已就绪后，连续 2 拍为低触发掉电保护。首次故障锁存至复位或撤销使能。</p>
+</aside>
+<section class="chart">
+<div class="result" aria-live="polite" role="status"><strong id="status"></strong><span id="meta"></span></div>
+<p class="sub">第 0 拍使能 B 路。每列表示该上升沿的输入及更新后的输出，虚线标出启动截止拍。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="逐拍波形图"><svg id="wave" role="img" aria-label="PG_B、EN_B、READY 和故障码的逐拍值"></svg></div>
+<div id="explain" class="note"></div>
+</section></div>
+<section class="bottom"><div>
+<h2>哪种脉冲能使 READY 拉高？</h2>
+<p>在当前门限和时限下，横轴为起始拍，纵轴为宽度。选择一格可回放对应的有限脉冲。</p>
+<div id="formula" class="math"></div>
+<p id="meaning"></p>
+<p class="sub" style="margin-top:10px">绿色数字是首次就绪拍，短横线代表从未就绪。有限脉冲结束后仍可能触发掉电保护。格数仅代表测试组合。</p>
+</div><div><div id="matrix" class="matrix" role="group" aria-label="有限脉冲组合"></div></div></section>
+<footer>离线时序模型 · 仅模拟已同步的数字输入。A 路在整个窗口内保持有效。完整 RTL 回归及 A 路失效用例见仓库中的 run.py。页面不运行 HDL 仿真器。</footer>
+</main>
+<script>
+'use strict';
+// The enable edge is clock zero. The first PG sample belongs to clock one.
+function simulate(rise, good, limit, width) {
+  let status='WAIT_B', highs=0, lows=0, readyAt=0, tripAt=0, code=0;
+  const rows=[], end=Math.max(11,limit+2,width ? rise+width+1 : rise+1);
+  for(let t=0;t<=end;t++){
+    const pg=t>=rise && (!width||t<rise+width);
+    if (t && status==='WAIT_B') {
+      highs=pg ? highs+1 : 0;
+      if(highs>=good){status='RUN';readyAt=t}
+      else if(t>=limit){status='FAULT';code=2;tripAt=t}
+    } else if (status==='RUN'){
+      lows=pg ? 0 : lows+1;
+      if (lows===2){status='FAULT';code=4;tripAt=t}
+    }
+    rows.push({pg:+pg,en:+(status!=='FAULT'),ready:+(status==='RUN'),code});
+  }
+  return {rows,readyAt,tripAt,code};
+}
+const $=id=>document.getElementById(id);
+const presets=Array.from(document.querySelectorAll('[data-case]'));
+function choose(r,g,t,w){
+  $('rise').value=r;$('good').value=g;$('limit').value=t;
+  $('stay').checked=!w;if(w)$('width').value=w;render();
+}
+function draw(s,limit){
+  const W=Math.max(250,$('wave').parentNode.clientWidth);
+  const compact=W<545;
+  const pad=compact?43:72, step=(W-pad-5)/s.rows.length;
+  $('wave').style.fontSize=(compact?10.5:13)+'px';
+  const cx=i=>pad+step*(i+0.5);
+  const label=(x,y,v,color='#364f65',anchor='middle')=>'<text text-anchor="'+anchor+'" x="'+x+'" y="'+y+'" fill="'+color+'">'+v+'</text>';
+  let out='';
+  s.rows.forEach((v,i)=>{
+    let fill=i===s.tripAt&&i?'#ffede6':i===s.readyAt&&i?'#d7f4ec':i%2?'#f3f7fa':'#fff';
+    out+='<rect x="'+(pad+step*i)+'" y="7" width="'+step+'" height="228" fill="'+fill+'"/>';
+    if(step>13 || i===limit || (i%2===0&&Math.abs(i-limit)>1))out+=label(cx(i),24,i,i===limit?'#b33c21':'#576e83');
+  });
+  out+=label(2,24,'CLK','#556b7b','start');
+  const x=pad+(limit+1)*step;
+  out+='<path d="M'+x+' 6V236" stroke="#c96337" stroke-dasharray="4 4" stroke-width="1.5"/>';
+  ['pg','en','ready'].forEach((key,index)=>{
+    const low=74+index*53, color=['#28528e','#567286','#007b73'][index];
+    let d='';
+    s.rows.forEach((v,i)=>{d+=(i?'V':'M'+pad+' ')+(low-26*v[key])+'H'+(pad+(i+1)*step)});
+    out+=label(2,low-8,['PG_B','EN_B','READY'][index],color,'start');
+    out+='<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2.6"/>';
+  });
+  out+=label(2,222,'FAULT','#7c3b2a','start');
+  s.rows.forEach((v,i)=>{out+=label(cx(i),222,v.code,v.code?'#a83a21':'#718495')});
+  $('wave').setAttribute('viewBox','0 0 '+W+' 246');$('wave').innerHTML=out;
+}
+function render(){
+  const r=+$('rise').value,g=+$('good').value,t=+$('limit').value,w=$('stay').checked?0:+$('width').value;
+  $('width').disabled=!w;
+  $('rval').textContent='第 '+r+' 拍';$('gval').textContent=g+' 拍';$('tval').textContent=t+' 拍';$('wval').textContent=w?w+' 拍':'持续';
+  presets.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===[r,g,t,w].join(','))));
+  const s=simulate(r,g,t,w),last=t-g+1, count=Math.max(0,Math.min(w||t,t-r+1));
+  $('status').className=s.code?'red':'';
+  $('status').textContent=s.code===2?'启动超时':s.code===4?'就绪后掉电':'启动成功';
+  $('meta').textContent=(s.readyAt?'第 '+s.readyAt+' 拍就绪':'未就绪')+(s.code?' · 第 '+s.tripAt+' 拍关断 · 故障码 '+s.code:' · 保持运行');
+  $('explain').textContent=s.code===4?'高电平通过启动确认。第 '+(r+w)+' 拍起 PG_B 连续两拍为低，控制器关断两路输出。':
+    s.code===2?'截止前最多连续采到 '+count+' 拍高电平，需要 '+g+' 拍。'+(w && w<g?'脉冲本身太短，单纯延长时限无效。':'保持当前门限，至少应将时限延至第 '+(r+g-1)+' 拍。'):
+    '第 '+r+' 拍开始计数，第 '+s.readyAt+' 拍满足门限。'+(s.readyAt===t?'达标优先于同拍超时，余量为 0 拍。':'距截止还剩 '+(t-s.readyAt)+' 拍。');
+  draw(s,t);
+  $('formula').textContent='最晚起始拍 = '+t+' − '+g+' + 1 = '+last;
+  const a=$('matrix');
+  if(!a.children.length){
+    a.append(document.createElement('span'));
+    for(let i=1;i<=8;i++){let el=document.createElement('span');el.textContent=i;a.append(el)}
+    for(let j=8;j>0;j--){
+      let el=document.createElement('span');el.textContent=j;a.append(el);
+      for(let i=1;i<=8;i++){
+        const b=document.createElement('button');b.dataset.point=i+','+j;
+        b.onclick=()=>choose(i,+$('good').value,+$('limit').value,j);a.append(b);
+      }
+    }
+  }
+  let passed=0;
+  for(const b of a.querySelectorAll('button')){
+    const [i,j]=b.dataset.point.split(',').map(Number), edge=simulate(i,g,t,j).readyAt;
+    if(edge)passed++;
+    b.className='cell'+(edge?' yes':'');b.textContent=edge||'–';
+    b.setAttribute('aria-current',String(i===r&&j===w));
+    b.title='第 '+i+' 拍起，持续 '+j+' 拍，'+(edge?'第 '+edge+' 拍就绪':'未就绪');
+    b.setAttribute('aria-label',b.title)
+  }
+  $('meaning').textContent='64 种组合中有 '+passed+' 种曾经就绪。脉冲必须至少持续 '+g+' 拍，起点不能晚于第 '+last+' 拍。';
+}
+presets.forEach(b=>b.onclick=()=>choose(...b.dataset.case.split(',').map(Number)));
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',render));
+window.addEventListener('resize',render);
+render();
+</script></html>

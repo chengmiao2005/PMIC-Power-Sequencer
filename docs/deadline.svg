@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="552" viewBox="0 0 1024 552" role="img" aria-labelledby="title desc">
+<title id="title">Rail B qualification at the startup deadline</title>
+<desc id="desc">PG_B high on clocks 6, 7 and 8 asserts READY. High on clocks 7 and 8 only shuts off rail B with fault code 2.</desc>
+<rect width="1024" height="552" fill="#FFFFFF"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="32" y="34" fill="#122D47" text-anchor="start" font-size="25" font-weight="700">Rail B needs three consecutive highs by clock 8</text>
+<text x="32" y="60" fill="#465F74" text-anchor="start" font-size="16" font-weight="500">Clock 0 enables rail B. Numbered markers count consecutive PG_B highs up to the deadline.</text>
+<line x1="32" y1="77" x2="992" y2="77" stroke="#DAE4EB"/>
+<text x="32" y="106" fill="#007669" text-anchor="start" font-size="18" font-weight="700">PASS</text>
+<text x="156" y="106" fill="#122D47" text-anchor="start" font-size="18" font-weight="600">PG_B rises at clock 6</text>
+<text x="992" y="106" fill="#007669" text-anchor="end" font-size="17" font-weight="600">3 highs  /  READY asserted</text>
+<text x="32" y="138" fill="#465F74" text-anchor="start" font-size="15" font-weight="600">Clock</text>
+<rect x="156" y="150" width="76" height="148" fill="#F0F4F7"/>
+<line x1="156" y1="150" x2="156" y2="298" stroke="#DAE4EB"/>
+<text x="194" y="138" fill="#465F74" text-anchor="middle" font-size="16" font-weight="500">0</text>
+<rect x="232" y="150" width="76" height="148" fill="#FAFCFE"/>
+<line x1="232" y1="150" x2="232" y2="298" stroke="#DAE4EB"/>
+<text x="270" y="138" fill="#465F74" text-anchor="middle" font-size="16" font-weight="500">1</text>
+<rect x="308" y="150" width="76" height="148" fill="#FAFCFE"/>
+<line x1="308" y1="150" x2="308" y2="298" stroke="#DAE4EB"/>
+<text x="346" y="138" fill="#465F74" text-anchor="middle" font-size="16" font-weight="500">2</text>
+<rect x="384" y="150" width="76" height="148" fill="#FAFCFE"/>
+<line x1="384" y1="150" x2="384" y2="298" stroke="#DAE4EB"/>
+<text x="422" y="138" fill="#465F74" text-anchor="middle" font-size="16" font-weight="500">3</text>
+<rect x="460" y="150" width="76" height="148" fill="#FAFCFE"/>
+<line x1="460" y1="150" x2="460" y2="298" stroke="#DAE4EB"/>
+<text x="498" y="138" fill="#465F74" text-anchor="middle" font-size="16" font-weight="500">4</text>
+<rect x="536" y="150" width="76" height="148" fill="#FAFCFE"/>
+<line x1="536" y1="150" x2="536" y2="298" stroke="#DAE4EB"/>
+<text x="574" y="138" fill="#465F74" text-anchor="middle" font-size="16" font-weight="500">5</text>
+<rect x="612" y="150" width="76" height="148" fill="#D8F3EB"/>
+<line x1="612" y1="150" x2="612" y2="298" stroke="#DAE4EB"/>
+<text x="650" y="138" fill="#465F74" text-anchor="middle" font-size="16" font-weight="500">6</text>
+<rect x="688" y="150" width="76" height="148" fill="#D8F3EB"/>
+<line x1="688" y1="150" x2="688" y2="298" stroke="#DAE4EB"/>
+<text x="726" y="138" fill="#465F74" text-anchor="middle" font-size="16" font-weight="500">7</text>
+<rect x="764" y="150" width="76" height="148" fill="#D8F3EB"/>
+<line x1="764" y1="150" x2="764" y2="298" stroke="#DAE4EB"/>
+<text x="802" y="138" fill="#007669" text-anchor="middle" font-size="16" font-weight="700">8</text>
+<rect x="840" y="150" width="76" height="148" fill="#F0F4F7"/>
+<line x1="840" y1="150" x2="840" y2="298" stroke="#DAE4EB"/>
+<text x="878" y="138" fill="#465F74" text-anchor="middle" font-size="16" font-weight="500">9</text>
+<rect x="916" y="150" width="76" height="148" fill="#F0F4F7"/>
+<line x1="916" y1="150" x2="916" y2="298" stroke="#DAE4EB"/>
+<text x="954" y="138" fill="#465F74" text-anchor="middle" font-size="16" font-weight="500">10</text>
+<line x1="992" y1="150" x2="992" y2="298" stroke="#DAE4EB"/>
+<line x1="156" y1="150" x2="992" y2="150" stroke="#DAE4EB"/>
+<line x1="156" y1="298" x2="992" y2="298" stroke="#DAE4EB"/>
+<text x="32" y="177" fill="#122D47" text-anchor="start" font-size="16" font-weight="600">PG_B</text>
+<polyline points="156,181 232,181 232,181 308,181 308,181 384,181 384,181 460,181 460,181 536,181 536,181 612,181 612,163 688,163 688,163 764,163 764,163 840,163 840,163 916,163 916,163 992,163" fill="none" stroke="#122D47" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="650" cy="163" r="11" fill="#007669"/>
+<text x="650" y="168" fill="#FFFFFF" text-anchor="middle" font-size="14" font-weight="700">1</text>
+<circle cx="726" cy="163" r="11" fill="#007669"/>
+<text x="726" y="168" fill="#FFFFFF" text-anchor="middle" font-size="14" font-weight="700">2</text>
+<circle cx="802" cy="163" r="11" fill="#007669"/>
+<text x="802" y="168" fill="#FFFFFF" text-anchor="middle" font-size="14" font-weight="700">3</text>
+<text x="32" y="212" fill="#122D47" text-anchor="start" font-size="16" font-weight="600">EN_B</text>
+<polyline points="156,198 232,198 232,198 308,198 308,198 384,198 384,198 460,198 460,198 536,198 536,198 612,198 612,198 688,198 688,198 764,198 764,198 840,198 840,198 916,198 916,198 992,198" fill="none" stroke="#007669" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="32" y="247" fill="#122D47" text-anchor="start" font-size="16" font-weight="600">READY</text>
+<polyline points="156,251 232,251 232,251 308,251 308,251 384,251 384,251 460,251 460,251 536,251 536,251 612,251 612,251 688,251 688,251 764,251 764,233 840,233 840,233 916,233 916,233 992,233" fill="none" stroke="#007669" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="32" y="281" fill="#122D47" text-anchor="start" font-size="15" font-weight="600">FAULT_CODE</text>
+<path d="M156,276 L163,265 H985 L992,276 L985,287 H163 Z" fill="#FFFFFF" stroke="#465F74" stroke-width="1.5"/>
+<text x="574" y="281" fill="#465F74" text-anchor="middle" font-size="16" font-weight="700">0</text>
+<line x1="32" y1="316" x2="992" y2="316" stroke="#DAE4EB"/>
+<text x="32" y="342" fill="#B7431D" text-anchor="start" font-size="18" font-weight="700">TIMEOUT</text>
+<text x="156" y="342" fill="#122D47" text-anchor="start" font-size="18" font-weight="600">PG_B rises at clock 7</text>
+<text x="992" y="342" fill="#B7431D" text-anchor="end" font-size="17" font-weight="600">2 highs  /  rail B shut down</text>
+<text x="32" y="374" fill="#465F74" text-anchor="start" font-size="15" font-weight="600">Clock</text>
+<rect x="156" y="386" width="76" height="148" fill="#F0F4F7"/>
+<line x1="156" y1="386" x2="156" y2="534" stroke="#DAE4EB"/>
+<text x="194" y="374" fill="#465F74" text-anchor="middle" font-size="16" font-weight="500">0</text>
+<rect x="232" y="386" width="76" height="148" fill="#FAFCFE"/>
+<line x1="232" y1="386" x2="232" y2="534" stroke="#DAE4EB"/>
+<text x="270" y="374" fill="#465F74" text-anchor="middle" font-size="16" font-weight="500">1</text>
+<rect x="308" y="386" width="76" height="148" fill="#FAFCFE"/>
+<line x1="308" y1="386" x2="308" y2="534" stroke="#DAE4EB"/>
+<text x="346" y="374" fill="#465F74" text-anchor="middle" font-size="16" font-weight="500">2</text>
+<rect x="384" y="386" width="76" height="148" fill="#FAFCFE"/>
+<line x1="384" y1="386" x2="384" y2="534" stroke="#DAE4EB"/>
+<text x="422" y="374" fill="#465F74" text-anchor="middle" font-size="16" font-weight="500">3</text>
+<rect x="460" y="386" width="76" height="148" fill="#FAFCFE"/>
+<line x1="460" y1="386" x2="460" y2="534" stroke="#DAE4EB"/>
+<text x="498" y="374" fill="#465F74" text-anchor="middle" font-size="16" font-weight="500">4</text>
+<rect x="536" y="386" width="76" height="148" fill="#FAFCFE"/>
+<line x1="536" y1="386" x2="536" y2="534" stroke="#DAE4EB"/>
+<text x="574" y="374" fill="#465F74" text-anchor="middle" font-size="16" font-weight="500">5</text>
+<rect x="612" y="386" width="76" height="148" fill="#FAFCFE"/>
+<line x1="612" y1="386" x2="612" y2="534" stroke="#DAE4EB"/>
+<text x="650" y="374" fill="#465F74" text-anchor="middle" font-size="16" font-weight="500">6</text>
+<rect x="688" y="386" width="76" height="148" fill="#FCE8DA"/>
+<line x1="688" y1="386" x2="688" y2="534" stroke="#DAE4EB"/>
+<text x="726" y="374" fill="#465F74" text-anchor="middle" font-size="16" font-weight="500">7</text>
+<rect x="764" y="386" width="76" height="148" fill="#FCE8DA"/>
+<line x1="764" y1="386" x2="764" y2="534" stroke="#DAE4EB"/>
+<text x="802" y="374" fill="#B7431D" text-anchor="middle" font-size="16" font-weight="700">8</text>
+<rect x="840" y="386" width="76" height="148" fill="#F0F4F7"/>
+<line x1="840" y1="386" x2="840" y2="534" stroke="#DAE4EB"/>
+<text x="878" y="374" fill="#465F74" text-anchor="middle" font-size="16" font-weight="500">9</text>
+<rect x="916" y="386" width="76" height="148" fill="#F0F4F7"/>
+<line x1="916" y1="386" x2="916" y2="534" stroke="#DAE4EB"/>
+<text x="954" y="374" fill="#465F74" text-anchor="middle" font-size="16" font-weight="500">10</text>
+<line x1="992" y1="386" x2="992" y2="534" stroke="#DAE4EB"/>
+<line x1="156" y1="386" x2="992" y2="386" stroke="#DAE4EB"/>
+<line x1="156" y1="534" x2="992" y2="534" stroke="#DAE4EB"/>
+<text x="32" y="413" fill="#122D47" text-anchor="start" font-size="16" font-weight="600">PG_B</text>
+<polyline points="156,417 232,417 232,417 308,417 308,417 384,417 384,417 460,417 460,417 536,417 536,417 612,417 612,417 688,417 688,399 764,399 764,399 840,399 840,399 916,399 916,399 992,399" fill="none" stroke="#122D47" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="726" cy="399" r="11" fill="#B7431D"/>
+<text x="726" y="404" fill="#FFFFFF" text-anchor="middle" font-size="14" font-weight="700">1</text>
+<circle cx="802" cy="399" r="11" fill="#B7431D"/>
+<text x="802" y="404" fill="#FFFFFF" text-anchor="middle" font-size="14" font-weight="700">2</text>
+<text x="32" y="448" fill="#122D47" text-anchor="start" font-size="16" font-weight="600">EN_B</text>
+<polyline points="156,434 232,434 232,434 308,434 308,434 384,434 384,434 460,434 460,434 536,434 536,434 612,434 612,434 688,434 688,434 764,434 764,452 840,452 840,452 916,452 916,452 992,452" fill="none" stroke="#B7431D" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="32" y="483" fill="#122D47" text-anchor="start" font-size="16" font-weight="600">READY</text>
+<polyline points="156,487 232,487 232,487 308,487 308,487 384,487 384,487 460,487 460,487 536,487 536,487 612,487 612,487 688,487 688,487 764,487 764,487 840,487 840,487 916,487 916,487 992,487" fill="none" stroke="#B7431D" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="32" y="517" fill="#122D47" text-anchor="start" font-size="15" font-weight="600">FAULT_CODE</text>
+<path d="M156,512 L163,501 H757 L764,512 L757,523 H163 Z" fill="#FFFFFF" stroke="#465F74" stroke-width="1.5"/>
+<text x="460" y="517" fill="#465F74" text-anchor="middle" font-size="16" font-weight="700">0</text>
+<path d="M764,512 L771,501 H985 L992,512 L985,523 H771 Z" fill="#FCE8DA" stroke="#B7431D" stroke-width="1.5"/>
+<text x="878" y="517" fill="#B7431D" text-anchor="middle" font-size="16" font-weight="700">2</text>
+</g></svg>
