@@ -1,14 +1,16 @@
 # 双路电源上电时序与 Power Good 验证
 
-[![RTL regression](https://github.com/chengmiao2005/PMIC-Power-Sequencer/actions/workflows/rtl.yml/badge.svg?branch=main)](https://github.com/chengmiao2005/PMIC-Power-Sequencer/actions/workflows/rtl.yml)　[English](README.en.md) · [离线演示](docs/index.html) · [RTL 源码](rtl/pmic_sequencer.sv) · [验证笔记](docs/verification.md)
+[![RTL regression](https://github.com/chengmiao2005/PMIC-Power-Sequencer/actions/workflows/rtl.yml/badge.svg?branch=main)](https://github.com/chengmiao2005/PMIC-Power-Sequencer/actions/workflows/rtl.yml)　**[在线演示](https://chengmiao2005.github.io/PMIC-Power-Sequencer/)** · [English](README.en.md) · [RTL 源码](rtl/pmic_sequencer.sv) · [验证笔记](docs/verification.md)
 
-**B 路在最后一拍才稳定，能否按时启动？** 这个双路控制器要求 B 路在使能后的 8 拍内，连续 3 拍采到高电平。第 6 拍开始拉高，刚好能在第 8 拍就绪。只晚一拍，控制器就会关断两路并锁存故障码 2。
+**最后一拍同时满足就绪和超时条件，谁优先？** 这个双路控制器要求 B 路在使能后的 8 拍内，连续 3 拍采到高电平。第 6 拍开始拉高，刚好能在第 8 拍就绪。只晚一拍，控制器就会关断两路并锁存故障码 2。
 
-![同一段高电平推迟一拍，启动结果由就绪变为超时](docs/deadline.svg)
+[![同一段高电平推迟一拍，启动结果由就绪变为超时](docs/deadline.svg)](https://chengmiao2005.github.io/PMIC-Power-Sequencer/)
 
 第 0 拍是 B 路使能的时刻。图中的第 8 拍，对应[逐拍记录](docs/boundary.csv)的第 13 个时钟沿。每一列显示当拍采样的输入和更新后的输出。
 
-**自己试一次。** 下载 [docs/index.html](docs/index.html) 后用浏览器打开，依次选“晚一拍”和“时限延至 9 拍”。再选一个只持续两拍的脉冲，观察为什么延长时限也无法通过。演示固定 A 路有效，用 JavaScript 计算时序，完整验证由 SystemVerilog 和 Python 完成。
+**对比波形**　[第 7 拍拉高，启动超时](https://chengmiao2005.github.io/PMIC-Power-Sequencer/#rise=7&good=3&limit=8&width=0) · [时限延至 9 拍，启动成功](https://chengmiao2005.github.io/PMIC-Power-Sequencer/#rise=7&good=3&limit=9&width=0) · [两拍毛刺被滤除](https://chengmiao2005.github.io/PMIC-Power-Sequencer/#rise=3&good=3&limit=8&width=2)
+
+演示固定 A 路有效，用 JavaScript 计算时序。可复制地址分享当前参数，也可下载 [HTML 文件](docs/index.html) 在本地打开。
 
 ## 滤掉两拍毛刺，要留多少启动时间？
 
@@ -51,6 +53,8 @@ python run.py --trace carry_a_low
 | `--trace carry_a_low` | 生成 `build/carry_a_low.vcd`，检查跨状态的低电平计数。也可换成 `deadline_pass` 或 `deadline_miss` |
 
 单跑交接测试用 `python run.py --handoff`。确认设计变化后用 `python run.py --update` 更新结果。可选用 Node.js 20+ 运行 `node --test tests/demo.test.cjs`，将演示与全部 256 组脉冲结果逐项对照。
+
+还可以安装 Node.js 20+ 后运行 `python -m tests.check_demo`。脚本用 Icarus Verilog 逐拍核对演示的全部 **3,600 种设置**，包括 10 种起始拍、4 种确认门限、10 种启动时限和 9 种脉冲宽度选项（含持续有效）。这项检查与脉冲扫描有重合，单独报告。
 
 ## 怎样发现时序错误
 

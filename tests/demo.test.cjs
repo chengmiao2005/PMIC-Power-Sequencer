@@ -1,16 +1,8 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const { readFileSync } = require('node:fs');
-const { join } = require('node:path');
 const { test } = require('node:test');
-const { runInNewContext } = require('node:vm');
-
-const readDoc = file => readFileSync(join(__dirname, '..', 'docs', file), 'utf8');
-// Load the demo's calculation code up to the first DOM helper.
-const match = readDoc('index.html').match(/<script>([\s\S]*?)\nconst \$\s*=/);
-assert.ok(match, 'Cannot find model in docs/index.html');
-const simulate = runInNewContext(match[1] + '\nsimulate');
+const { readDoc, simulate } = require('./demo_model.cjs');
 
 test('finite pulses match all 256 RTL sweep rows at an eight-clock timeout', () => {
   const [header, ...rows] = readDoc('pulse_sweep.csv').trim().split(/\r?\n/);

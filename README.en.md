@@ -1,10 +1,10 @@
 # Dual-rail power sequencer
 
-[简体中文](README.md) · [Offline demo](docs/index.html) · [SystemVerilog RTL](rtl/pmic_sequencer.sv)
+[简体中文](README.md) · **[Interactive demo](https://chengmiao2005.github.io/PMIC-Power-Sequencer/)** · [Offline HTML](docs/index.html) · [SystemVerilog RTL](rtl/pmic_sequencer.sv)
 
 The controller enables rail B once rail A’s power-good signal qualifies. It keeps monitoring A while B starts. A startup timeout or sustained loss of power-good disables both rails and latches the first fault until reset or disable.
 
-![Rail B qualifies on clock 8 if PG_B rises on clock 6. A rise on clock 7 triggers a timeout.](docs/deadline.svg)
+[![Rail B qualifies on clock 8 if PG_B rises on clock 6. A rise on clock 7 triggers a timeout.](docs/deadline.svg)](https://chengmiao2005.github.io/PMIC-Power-Sequencer/)
 
 ## How much startup margin does the filter cost?
 
@@ -29,5 +29,7 @@ python run.py --trace carry_a_low
 ```
 
 `--check` reruns both suites, checks the baseline against the committed results and writes `build/handoff.csv`. The other commands export VCD waveforms under `build/`.
+
+The interactive demo holds rail A high. With Node.js 20+ also on your path, run `python -m tests.check_demo` to compare every displayed signal against Icarus Verilog across all 3,600 selectable settings. This cross-check overlaps the baseline pulse sweep.
 
 **Scope.** All results come from digital simulation with synchronized inputs. Analog rail dynamics, clock-domain crossings, hardware measurements and timing sign-off are outside the scope of this project.

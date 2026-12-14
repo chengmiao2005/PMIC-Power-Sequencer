@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>上电时序实验 · PMIC Power Sequencer</title>
 <style>
@@ -45,8 +47,9 @@ svg{display:block;min-width:0;width:100%;font:13px Consolas,monospace}
 footer{font-size:13px;color:var(--muted);margin-top:16px}
 @media(max-width:850px){main{padding:10px 14px}.grid,.bottom{grid-template-columns:1fr;gap:14px}aside,section{padding:15px}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.field{margin-top:6px}.result{gap:2px 10px}.result strong{font-size:20px}nav button{padding:7px 10px;font-size:13px}nav{margin:15px 0}.matrix .cell{min-height:30px}}
 @media(max-width:430px){.field{font-size:12px}.chart .sub{font-size:12px}body{font-size:14px}}
+.source{color:#adf6e8;text-decoration:none;font-size:14px;font-weight:600}.source:hover{text-decoration:underline}
 </style>
-<div class="mast"><div><b>PMIC Power Sequencer</b><span>数字时序模型　·　双路电源　·　上升沿采样</span></div></div>
+<div class="mast"><div><b>PMIC Power Sequencer</b><span>数字时序模型　·　双路电源　·　上升沿采样</span><a href="https://github.com/chengmiao2005/PMIC-Power-Sequencer" class="source">GitHub ↗</a></div></div>
 <main>
 <header>
 <h1>上电窗口还剩几拍？</h1>
@@ -60,11 +63,11 @@ footer{font-size:13px;color:var(--muted);margin-top:16px}
 <div class="controls">
 <div><label class="field" for="rise">首次高电平 <output id="rval"></output></label><input id="rise" type="range" min="1" max="10" value="6"></div>
 <div><label class="field" for="good">连续确认门限 <output id="gval"></output></label><input id="good" type="range" min="1" max="4" value="3"></div>
-<div><label class="field" for="limit">启动时限 <output id="tval"></output></label><input id="limit" type="range" min="4" max="10" value="8"></div>
+<div><label class="field" for="limit">启动时限 <output id="tval"></output></label><input id="limit" type="range" min="4" max="13" value="8"></div>
 <div><label class="field" for="width">高电平宽度 <output id="wval"></output></label><input id="width" type="range" min="1" max="8" value="4"></div>
 </div>
 <label class="check"><input id="stay" type="checkbox" checked>拉高后持续有效</label>
-<p class="sub">已就绪后，连续 2 拍为低触发掉电保护。首次故障锁存至复位或撤销使能。</p>
+<p class="sub">就绪后，连续 2 拍为低触发掉电保护。首次故障锁存至复位或撤销使能。</p>
 </aside>
 <section class="chart">
 <div class="result" aria-live="polite" role="status"><strong id="status"></strong><span id="meta"></span></div>
@@ -79,7 +82,7 @@ footer{font-size:13px;color:var(--muted);margin-top:16px}
 <p id="meaning"></p>
 <p class="sub" style="margin-top:10px">绿色数字是首次就绪拍，短横线代表从未就绪。有限脉冲结束后仍可能触发掉电保护。格数仅代表测试组合。</p>
 </div><div><div id="matrix" class="matrix" role="group" aria-label="有限脉冲组合"></div></div></section>
-<footer>离线时序模型 · 仅模拟已同步的数字输入。A 路在整个窗口内保持有效。完整 RTL 回归及 A 路失效用例见仓库中的 run.py。页面不运行 HDL 仿真器。</footer>
+<footer>网页地址可分享当前参数。仅模拟已同步的数字输入。A 路在整个窗口内保持有效。完整 RTL 回归及 A 路失效用例见仓库中的 run.py。页面不运行 HDL 仿真器。</footer>
 </main>
 <script>
 'use strict';
@@ -100,6 +103,18 @@ function simulate(rise, good, limit, width) {
     rows.push({pg:+pg,en:+(status!=='FAULT'),ready:+(status==='RUN'),code});
   }
   return {rows,readyAt,tripAt,code};
+}
+
+// Keep links to individual cases reproducible. No parameters leave the browser.
+let pendingLink;
+function remember(values) {
+  clearTimeout(pendingLink);
+  pendingLink = setTimeout(() => {
+    const hash = '#' + new URLSearchParams(values);
+    if (hash !== location.hash && /^https?:$/.test(location.protocol)) {
+      history.replaceState(null, '', hash);
+    }
+  }, 150);
 }
 const $=id=>document.getElementById(id);
 const presets=Array.from(document.querySelectorAll('[data-case]'));
@@ -147,6 +162,7 @@ function render(){
     s.code===2?'截止前最多连续采到 '+count+' 拍高电平，需要 '+g+' 拍。'+(w && w<g?'脉冲本身太短，单纯延长时限无效。':'保持当前门限，至少应将时限延至第 '+(r+g-1)+' 拍。'):
     '第 '+r+' 拍开始计数，第 '+s.readyAt+' 拍满足门限。'+(s.readyAt===t?'达标优先于同拍超时，余量为 0 拍。':'距截止还剩 '+(t-s.readyAt)+' 拍。');
   draw(s,t);
+  remember({rise:r,good:g,limit:t,width:w});
   $('formula').textContent='最晚起始拍 = '+t+' − '+g+' + 1 = '+last;
   const a=$('matrix');
   if(!a.children.length){
@@ -174,5 +190,16 @@ function render(){
 presets.forEach(b=>b.onclick=()=>choose(...b.dataset.case.split(',').map(Number)));
 document.querySelectorAll('input').forEach(el=>el.addEventListener('input',render));
 window.addEventListener('resize',render);
-render();
+function openCase() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  const fields = ['rise','good','limit','width'];
+  const valid = fields.every(id => {
+    const raw = params.get(id);
+    const min = id === 'width' ? 0 : +$(id).min;
+    return /^\d{1,2}$/.test(raw) && +raw >= min && +raw <= +$(id).max;
+  });
+  choose(...(valid ? fields.map(id => +params.get(id)) : [6,3,8,0]));
+}
+window.addEventListener('hashchange',openCase);
+openCase();
 </script></html>
